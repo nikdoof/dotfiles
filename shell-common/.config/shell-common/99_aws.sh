@@ -88,18 +88,32 @@ function awslogin() {
     [[ -n "$region" ]] && aws_opts+=(--region "$region")
 
     # Login via SSO
-    aws sso login "${aws_opts[@]}"
+    if ! aws sso login "${aws_opts[@]}"; then
+        echo "AWS SSO login failed."
+        return 2
+    fi
 
-    # Export AWS credentials
-    while IFS= read -r line; do
-        [[ -n "$line" ]] && eval "export $line"
-    done < <(aws configure export-credentials --format env "${aws_opts[@]}")
-    if [[ $? -ne 0 ]]; then
+    # Export AWS credentials (output lines are already of the form "export KEY=value")
+    local creds
+    if ! creds=$(aws configure export-credentials --format env "${aws_opts[@]}"); then
         echo "Failed to export AWS credentials."
         return 2
     fi
+    eval "$creds"
+
+    # Don't export AWS_PROFILE alongside the keys: the amazon.aws Ansible collection
+    # refuses to run when both a profile and access keys are set. AWS_SSO_PROFILE is
+    # only used for display (Starship's aws module reads it) and by awslogout.
+    unset AWS_PROFILE AWS_DEFAULT_PROFILE
+    export AWS_SSO_PROFILE="$profile"
+
+    # Without a profile nothing else supplies the region, so export it explicitly
+    [[ -z "$region" ]] && region=$(aws configure get region --profile "$profile" 2>/dev/null)
+    if [[ -n "$region" ]]; then
+        export AWS_REGION="$region" AWS_DEFAULT_REGION="$region"
+    fi
+
     echo "AWS login successful. Credentials exported."
-    export AWS_PROFILE="$profile"
 }
 
 # Clear AWS credentials from environment
@@ -108,8 +122,9 @@ function awslogout() {
         echo "AWS CLI not installed."
         return 1
     fi
-    aws sso logout --profile "${AWS_PROFILE:-default}" 2>/dev/null
-    unset AWS_PROFILE AWS_PROFILE_ACTIVE AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_CREDENTIAL_EXPIRATION
+    aws sso logout --profile "${AWS_SSO_PROFILE:-${AWS_PROFILE:-default}}" 2>/dev/null
+    unset AWS_SSO_PROFILE AWS_PROFILE AWS_PROFILE_ACTIVE AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY \
+        AWS_SESSION_TOKEN AWS_CREDENTIAL_EXPIRATION AWS_REGION AWS_DEFAULT_REGION
     echo "AWS profile and credentials cleared."
 }
 
@@ -141,13 +156,12 @@ function _aws_creds_expiration_check() {
 }
 
 # Hook the expiration check to each prompt display
-if [[ $(command add-zsh-hook 2>/dev/null) ]]; then
-    # Zsh
-    if ! [[ -n "$PERIOD" ]]; then
-        export PERIOD=300
-    fi
+if [[ -n "$ZSH_VERSION" ]]; then
+    # Zsh: add-zsh-hook is an autoloaded function, so `command` can't detect it
+    autoload -Uz add-zsh-hook
+    : "${PERIOD:=300}"
     add-zsh-hook periodic _aws_creds_expiration_check
 else
     # Bash
-    PROMPT_COMMAND="_aws_creds_expiration_check; $PROMPT_COMMAND"
+    PROMPT_COMMAND="_aws_creds_expiration_check${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 fi
