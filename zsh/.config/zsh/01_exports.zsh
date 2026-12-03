@@ -14,5 +14,5 @@ setopt HIST_IGNORE_ALL_DUPS HIST_SAVE_NO_DUPS
     export STARSHIP_CACHE="${XDG_CACHE_HOME}"/starship
 else
     setopt PROMPT_SUBST
-    export PS1='%F{8}[%F{white}%n@%m%F{8}] (%F{white}%1~%F{8}) %F{yellow}$AWS_PROFILE%F{white} %#%f '
+    export PS1='%F{8}[%F{white}%n@%m%F{8}] (%F{white}%1~%F{8}) %F{yellow}${AWS_SSO_PROFILE:-$AWS_PROFILE}%F{white} %#%f '
 fi
