@@ -30,6 +30,3 @@ done
 if [ -x "$(command -v tz)" ]; then
     export TZ_LIST="Europe/Dublin,Portwest HQ;America/New_York,WDW;America/Los_Angeles,DLR;Europe/Paris,DLP"
 fi
-
-# https://github.com/nikdoof/nikdoof-lsq
-export LSQ_DIR="${LSQ_DIR:-$HOME/Documents/Logseq/PKM}"
