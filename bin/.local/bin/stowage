@@ -33,7 +33,7 @@ import sys
 from collections.abc import Callable
 from pathlib import Path as BasePath
 
-from _colorize import ANSIColors, can_colorize  # ty: ignore[unresolved-import]
+from _colorize import ANSIColors, can_colorize
 
 __version__ = "0.1.0"
 
@@ -200,7 +200,7 @@ def install_package(
 
             # Does the file already exist? If so remove it.
             if dest_path.is_file() or dest_path.is_symlink():
-                print_action("UNLINK", dest_path)
+                print_action("UNLINK", str(dest_path))
                 if not args.dry_run:
                     dest_path.unlink()
 
@@ -281,7 +281,6 @@ def uninstall_package(
                 dir_path.rmdir()
         except OSError:
             logger.debug("directory not empty: %s", dir_path)
-            pass
 
     return True
 
@@ -325,7 +324,7 @@ def cleanup_package(package: str, args: argparse.Namespace) -> None:
                 src_path.is_package_file(package, args.repository)
                 and src_path.is_broken_symlink()
             ):
-                print_action("UNLINK", src_path)
+                print_action("UNLINK", str(src_path))
                 if not args.dry_run:
                     src_path.unlink()
 
