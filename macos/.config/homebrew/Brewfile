@@ -5,11 +5,12 @@ tap "felixkratz/formulae", trusted: true
 tap "fluxcd/tap", trusted: true
 tap "hashicorp/tap", trusted: true
 tap "localstack/tap", trusted: true
+tap "nikdoof/tap", trusted: true
 tap "nikitabobko/tap", trusted: true
-tap "terraform-docs/tap", trusted: true
 tap "sass/sass", trusted: true
 tap "setchy/brews", trusted: true
-tap "nikdoof/tap", trusted: true
+tap "terraform-docs/tap", trusted: true
+tap "terraform-linters/tap", trusted: true
 
 # Formulae
 brew "awscli"
@@ -33,7 +34,6 @@ brew "hugo"
 brew "jq"
 brew "localstack/tap/localstack-cli"
 brew "mas"
-
 brew "nixfmt"
 brew "node"
 brew "opencode"
@@ -49,7 +49,6 @@ brew "smartmontools"
 brew "starship"
 brew "terraform-docs"
 brew "terraform-local"
-brew "tflint"
 brew "tlrc"
 brew "trivy"
 brew "ty"
@@ -73,6 +72,7 @@ cask "orbstack"
 cask "qmk-toolbox"
 cask "raycast"
 cask "t3-code"
+cask "terraform-linters/tap/tflint"
 cask "vial"
 cask "viscosity"
 cask "vivaldi"
