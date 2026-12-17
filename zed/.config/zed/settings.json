@@ -9,6 +9,7 @@
   "agent_servers": {
     "opencode": {
       "default_config_options": {
+        "mode": "build",
         "model": "openrouter/openai/gpt-6-luna",
       },
       "type": "registry",
@@ -149,65 +150,77 @@
         "terminal": {
           "always_allow": [
             {
-              "pattern": "^cat\\b",
+              "pattern": "^cat\\b"
             },
             {
-              "pattern": "^sed\\b",
+              "pattern": "^sed\\b"
             },
             {
-              "pattern": "^tail\\b",
+              "pattern": "^tail\\b"
             },
             {
-              "pattern": "^python\\s+manage\\.py(\\s|$)",
+              "pattern": "^python\\s+manage\\.py(\\s|$)"
             },
             {
-              "pattern": "^git\\s+diff(\\s|$)",
+              "pattern": "^git\\s+diff(\\s|$)"
             },
             {
-              "pattern": "^wc\\b",
+              "pattern": "^wc\\b"
             },
             {
-              "pattern": "^grep\\b",
+              "pattern": "^grep\\b"
             },
             {
-              "pattern": "^uv\\s+run(\\s|$)",
+              "pattern": "^uv\\s+run(\\s|$)"
             },
             {
-              "pattern": "^head\\b",
+              "pattern": "^head\\b"
             },
             {
-              "pattern": "^npm\\s+run(\\s|$)",
+              "pattern": "^npm\\s+run(\\s|$)"
             },
             {
-              "pattern": "^git\\b",
+              "pattern": "^git\\b"
             },
             {
-              "pattern": "^python3\\b",
+              "pattern": "^python3\\b"
             },
             {
-              "pattern": "^UV_CACHE_DIR=\\.uv-cache\\s+uv\\s+run(\\s|$)",
+              "pattern": "^UV_CACHE_DIR=\\.uv-cache\\s+uv\\s+run(\\s|$)"
             },
             {
-              "pattern": "^curl\\b",
+              "pattern": "^curl\\b"
             },
             {
-              "pattern": "^terraform\\s+fmt(\\s|$)",
+              "pattern": "^terraform\\s+fmt(\\s|$)"
             },
             {
-              "pattern": "^terraform\\s+validate(\\s|$)",
+              "pattern": "^terraform\\s+validate(\\s|$)"
             },
             {
-              "pattern": "^terraform\\s+version(\\s|$)",
+              "pattern": "^terraform\\s+version(\\s|$)"
             },
             {
-              "pattern": "^tflint\\b",
+              "pattern": "^tflint\\b"
             },
             {
-              "pattern": "^make\\s+lint(\\s|$)",
+              "pattern": "^make\\s+lint(\\s|$)"
             },
             {
-              "pattern": "^terraform\\s+test(\\s|$)",
+              "pattern": "^terraform\\s+test(\\s|$)"
             },
+            {
+              "pattern": "^go\\s+test(\\s|$)"
+            },
+            {
+              "pattern": "^go\\s+vet(\\s|$)"
+            },
+            {
+              "pattern": "^make\\s+coverage-check(\\s|$)"
+            },
+            {
+              "pattern": "^go\\s+tool(\\s|$)"
+            }
           ],
         },
         "mcp:mcp-server-github:search_repositories": {
